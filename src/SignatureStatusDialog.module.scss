@@ -1,0 +1,1068 @@
+:global {
+    .ms-Dialog-main {
+        max-width: 1175px !important;
+        width: 1175px !important;
+        max-height: 96vh !important;
+    }
+
+    .ms-Dialog-content {
+        padding: 0 !important;
+        overflow: hidden !important;
+        max-height: 96vh !important;
+    }
+
+    .ms-Dialog-inner {
+        padding: 0 !important;
+        max-height: 96vh !important;
+    }
+
+    .ms-Dropdown-section--header {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a19f9d;
+    padding: 8px 12px 4px;
+  }
+
+  /* Hide Fluent's default clear button in the dropdown title */
+  .ms-Dropdown-title + .ms-Dropdown-caretDownWrapper,
+  .ms-Dropdown-clearIcon {
+    display: none;
+  }
+  /* Force chevron to show */
+  .ms-Dropdown-caretDown {
+    display: inline-block !important;
+    pointer-events: none;
+  }
+}
+
+.container {
+  display: flex;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  width: 1175px;
+  min-width: 1175px;
+  max-width: 1175px;
+  height: 96vh;        /* 👈 Forces the dialog to stay full height */
+  max-height: 96vh;
+  overflow: hidden;
+  background: #ffffff;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #201f1e;
+  box-sizing: border-box;
+}
+
+/* ─── Header ─── */
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-bottom: 1px solid #edebe9;
+    background: #ffffff;
+    flex-shrink: 0;
+}
+
+.headerLeft {
+    display: flex;
+    -ms-flex-direction: column;
+  flex-direction: column;
+}
+
+.headerTitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a2e;
+    line-height: 1.2;
+}
+
+.headerSubtitle {
+    font-size: 12px;
+    color: #605e5c;
+    margin-top: 2px;
+}
+
+.closeButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    color: #323130;
+    font-size: 16px;
+    cursor: pointer;
+
+    &:hover {
+        background: #f3f2f1;
+    }
+
+    i {
+        font-size: 14px;
+        line-height: 1;
+    }
+}
+
+/* ─── Body ─── */
+.body {
+    -ms-flex: 1;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 20px 24px;
+    background: #ffffff;
+    display: flex;
+    -ms-flex-direction: column;
+  flex-direction: column;
+}
+
+/* ─── Tabs + Filter row ─── */
+.toolbarRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+    position: relative; /* 👈 Forces it above the table */
+    z-index: 10;        /* 👈 Prevents table from overlapping */
+}
+
+.tabs {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    /* was 24 — tighter spacing */
+    border-bottom: 1px solid #edebe9;
+    -ms-flex: 1;
+    flex: 1;
+    min-width: 0;
+    /* 👈 critical — allows shrinking */
+    overflow: hidden;
+    /* 👈 was `auto` — hide the scrollbar */
+}
+
+.tab,
+.tabActive {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 2px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: #605e5c;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+
+    &:hover {
+        color: #201f1e;
+    }
+}
+
+.tabActive {
+    color: #0078d4;
+    font-weight: 600;
+    border-bottom-color: #0078d4;
+}
+
+.tabLabel {
+    line-height: 1;
+}
+
+.tabCount,
+.tabCountActive {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.tabCount {
+    background: #f3f2f1;
+    color: #605e5c;
+}
+
+.tabCountActive {
+    background: #deecf9;
+    color: #0078d4;
+}
+
+.toolbarRight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* ─── Search box ─── */
+.searchBox {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 190px;
+    /* was 260 */
+    height: 28px;
+    /* was 32 */
+    border: 1px solid #c8c6c4;
+    border-radius: 4px;
+    background: #ffffff;
+    padding-left: 28px;
+    /* was 30 — tighter to match smaller height */
+    pointer-events: auto; /* 👈 Ensures it accepts clicks */
+
+    &:focus-within {
+        border-color: #0078d4;
+        box-shadow: 0 0 0 1px #0078d4;
+    }
+}
+
+.searchIcon {
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: #605e5c;
+    pointer-events: none;
+}
+
+.searchInput {
+    -ms-flex: 1;
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 12px;
+    font-family: inherit;
+    color: #201f1e;
+    height: 100%;
+    padding: 0 6px 0 0;
+    pointer-events: auto; /* 👈 Ensures it accepts typing */
+
+    &::placeholder {
+        color: #a19f9d;
+    }
+}
+
+.searchClear {
+    background: transparent;
+    border: none;
+    color: #605e5c;
+    cursor: pointer;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+
+    &:hover {
+        color: #201f1e;
+    }
+}
+
+/* ─── Table ─── */
+.tableWrap {
+  -ms-flex: 1;             /* 👈 Pushes the footer to the bottom */
+  flex: 1;
+  min-height: 0;       /* 👈 Allows the table to scroll */
+  overflow-y: auto;
+  border: 1px solid #edebe9;
+  border-radius: 4px;
+  background: #ffffff;
+  margin-bottom: 16px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    table-layout: fixed;
+}
+
+.table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #faf9f8;
+    color: #605e5c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 10px 16px;
+    border-bottom: 1px solid #edebe9;
+}
+
+.thTitle {
+    width: 24%;
+}
+
+.thParticipants {
+    width: 20%;
+}
+
+.thStatus {
+    width: 14%;
+}
+
+.thUpdated {
+    width: 12%;
+}
+
+.thCreatedBy {
+    width: 14%;
+}
+
+.thAction {
+    width: 16%;
+    text-align: right;
+}
+
+.row {
+    border-bottom: 1px solid #f3f2f1;
+
+    &:hover {
+        background: #faf9f8;
+    }
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    td {
+        padding: 14px 16px;
+        vertical-align: top;
+    }
+}
+
+.tdTitle {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.docIcon {
+    font-size: 18px;
+    color: #d83b01;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.docTitleText {
+    font-size: 13px;
+    font-weight: 600;
+    color: #201f1e;
+    word-break: break-word;
+    line-height: 1.3;
+}
+
+.tdParticipants {
+    position: relative;
+
+    /* 👈 new — anchors the .participantsPanel */
+    .participant {
+        margin-bottom: 4px;
+    }
+
+    .participant:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.participantName {
+    font-size: 13px;
+    font-weight: 600;
+    color: #201f1e;
+    line-height: 1.3;
+    white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.participantRole {
+    font-size: 11px;
+    color: #605e5c;
+    margin-top: 1px;
+    line-height: 1.3;
+}
+
+.tdStatus {
+    vertical-align: middle;
+}
+
+/* ─── Status pills ─── */
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+.statusDraft {
+    background: #f3f2f1;
+    color: #605e5c;
+}
+
+.statusPending {
+    background: #eff6fc;
+    color: #0078d4;
+}
+
+.statusCompleted {
+    background: #dff6dd;
+    color: #107c10;
+}
+
+.statusRejected {
+    background: #fde7e9;
+    color: #a4262c;
+}
+
+.statusVoided {
+    background: #f3f2f1;
+    color: #797775;
+}
+
+.statusNeedsSignature {
+    background: #fff4ce;
+    color: #8a6116;
+}
+
+.statusDefault {
+    background: #f3f2f1;
+    color: #605e5c;
+}
+
+.statusWaiting {
+  background: #f3f2f1;
+  color: #605e5c;
+}
+
+.tdUpdated,
+.tdCreatedBy {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tdAction {
+    text-align: right;
+    vertical-align: middle;
+}
+
+.actionButtonPrimary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 76px;
+    height: 30px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 4px;
+    background: #2563EB; /* Fluent Blue */
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+
+    &:hover {
+        background: #1c5fb3;
+    }
+}
+
+.actionButtonSecondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px;
+    height: 30px;
+    padding: 0 14px;
+    border: 1px solid #c8c6c4;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #323130;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+
+    &:hover {
+        background: #f3f2f1;
+    }
+}
+
+.actionButtonGroup {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    justify-content: flex-end;
+}
+
+/* ─── Empty state ─── */
+.emptyCell {
+    padding: 80px 20px !important;
+    text-align: center;
+}
+
+.emptyState {
+    display: flex;
+    -ms-flex-direction: column;
+  flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #605e5c;
+}
+
+.emptyTitle {
+    font-size: 15px;
+    font-weight: 600;
+    color: #201f1e;
+}
+
+.emptyHint {
+    font-size: 13px;
+    color: #a19f9d;
+}
+
+/* ─── Multi-participant summary (compact row) ─── */
+.participantsSummary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    color: #201f1e;
+
+    &:hover .participantsSummaryCount {
+        text-decoration: underline;
+    }
+}
+
+.participantsSummaryCount {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.participantsSummaryChevron {
+    font-size: 11px;
+    color: #605e5c;
+}
+
+.participantsSummarySub {
+    font-size: 11px;
+    color: #605e5c;
+    margin-top: 2px;
+    line-height: 1.3;
+}
+
+/* ─── Expanded participants panel ─── */
+.participantsPanel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+  z-index: 100; /* 👈 Ensures it sits above the next table row */
+    margin-top: 6px;
+    width: 280px;
+    padding: 12px 14px;
+    background: #ffffff;
+    border: 1px solid #edebe9;
+    border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15); /* 👈 Slightly stronger shadow for depth */
+}
+
+.participantsPanelHeader {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a19f9d;
+    margin-bottom: 10px;
+}
+
+.participantItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f3f2f1;
+
+    &:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+}
+
+.participantAvatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #deecf9;
+    color: #0078d4;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.participantItemMeta {
+    -ms-flex: 1;
+    flex: 1;
+    min-width: 0;
+}
+
+.participantItemName {
+    font-size: 13px;
+    font-weight: 600;
+    color: #201f1e;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.participantItemRole {
+    font-size: 11px;
+    color: #605e5c;
+    margin-top: 1px;
+}
+
+.participantSignedBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #dff6dd;
+    color: #107c10;
+    font-size: 11px;
+    flex-shrink: 0;
+
+    i {
+        font-size: 10px;
+        font-weight: 700;
+    }
+}
+
+/* ─── Sortable column headers ─── */
+.thSortable {
+  cursor: pointer;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+
+  &:hover {
+    color: #201f1e;
+  }
+}
+
+.thSortInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sortIconIdle {
+  font-size: 12px;
+  color: #a19f9d;
+  transition: color 0.15s ease;
+}
+
+.thSortable:hover .sortIconIdle {
+  color: #605e5c;
+}
+
+.sortIconActive {
+  font-size: 11px;
+  color: #0078d4;
+}
+
+.thSortableActive {
+  color: #0078d4 !important;
+}
+
+/* ─── Loading / error / retry ─── */
+.loadingState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+}
+
+.errorState {
+  display: flex;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 60px 20px;
+  color: #a4262c;
+  text-align: center;
+}
+
+.errorIcon {
+  font-size: 32px;
+}
+
+.errorMessage {
+  font-size: 13px;
+  color: #605e5c;
+  max-width: 400px;
+}
+
+.retryButton {
+  margin-top: 6px;
+  padding: 6px 16px;
+  border: 1px solid #c8c6c4;
+  border-radius: 4px;
+  background: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  color: #201f1e;
+
+  &:hover {
+    background: #f3f2f1;
+  }
+}
+
+/* ─── Pagination Footer ─── */
+.paginationRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  border-top: 1px solid #edebe9;
+  background: #faf9f8;
+  flex-shrink: 0; /* Ensures the footer never squishes */
+}
+
+.paginationLeft {
+  font-size: 13px;
+  color: #323130;
+}
+
+.paginationRight {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.rowsPerPage {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: #605e5c;
+}
+
+.pageNav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #323130;
+
+  span {
+    margin-right: 8px;
+  }
+}
+
+.navBtn {
+  background: transparent;
+  border: none;
+  color: #323130;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover:not(:disabled) {
+    background: #edebe9;
+  }
+
+  &:disabled {
+    color: #c8c6c4;
+    cursor: not-allowed;
+  }
+}
+
+.rowsPerPageSelect {
+  margin-left: 8px;
+  padding: 2px 4px;
+  font-size: 13px;
+  color: #323130;
+  border: 1px solid #c8c6c4;
+  border-radius: 4px;
+  background-color: #ffffff;
+  outline: none;
+  cursor: pointer;
+
+  &:focus {
+    border-color: #0078d4;
+    box-shadow: 0 0 0 1px #0078d4;
+  }
+}
+
+/* ─── Participants loading ─── */
+.participantsLoading {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+/* ─── Dropdown option rows with icons ─── */
+.dropdownOptionRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;      /* 👈 was 12 */
+  line-height: 1.4;
+}
+
+.dropdownOptionIcon {
+  font-size: 14px;
+  flex-shrink: 0;
+  width: 16px;
+  text-align: center;
+}
+
+/* ─── Participants: inline loading state ─── */
+.participantsInlineLoading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #605e5c;
+}
+
+/* ─── Dropdown option block (wraps the section header + option) ─── */
+.dropdownOptionBlock {
+  display: flex;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  width: 100%;
+  -ms-flex: 1 0 100%; /* 👈 This is the magic fix that forces it to stack */
+  flex: 1 0 100%;
+}
+
+/* ─── Section header inside the dropdown ─── */
+.dropdownSectionHeader {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a19f9d;
+  padding: 10px 0 4px;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ─── Option row ─── */
+.dropdownOptionRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.dropdownOptionRow > span {
+  -ms-flex: 1;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Icons ─── */
+.dropdownOptionIcon {
+  font-size: 13px;
+  flex-shrink: 0;
+  width: 16px;
+  text-align: center;
+}
+
+.dropdownOptionRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dropdownOptionIcon {
+  font-size: 14px;
+  color: #605e5c;
+  flex-shrink: 0;
+}
+
+.participantsInlineLoading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #605e5c;
+}
+
+.dropdownOptionText {
+  -ms-flex: 1;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Pill for expired docs (served as VOIDED by the API) */
+.statusExpired {
+  background: #fde7e9;
+  color: #a4262c;
+}
+
+.statusExpiresSoon {
+  background: #fff4e5;
+  color: #b45309;
+  border: 1px solid #fcd9a8;
+}
+
+.statusExpired::before,
+.statusExpiresSoon::before {
+  display: none;
+}
+
+.dropdownChevron {
+  font-size: 12px;
+  color: #605e5c;
+  margin: 0 8px;
+}
+
+.statusNeedsSignature {
+  background: #fff4ce;
+  color: #8a6116;
+}
+.statusNeedsApprove {
+  background: #eff6fc;
+  color: #0078d4;
+}
+
+.youBadge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #0078d4;
+  background: #eff6fc;
+  border-radius: 10px;
+  vertical-align: middle;
+  line-height: 1.2;
+}
+
+.actionButtonSign {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px;
+  height: 30px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 4px;
+  background: #2563EB; /* Fluent Blue */
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+
+  &:hover {
+    background: #106ebe;
+  }
+}
+
+.actionButtonApprove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  height: 30px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 4px;
+  background: #16A34A; /* Fluent Green */
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+
+  &:hover {
+    background: #0b5a0b;
+  }
+}
+
+.participantPendingBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #c19c00; /* Amber */
+  flex-shrink: 0;
+  background: #fff4ce; /* Light amber background */
+  border: 1px solid #f3d38a;
+
+  i {
+    font-size: 10px;
+  }
+}
+
+.windowHint {
+  margin: -8px 0 10px;
+  font-size: 12px;
+  color: #605e5c;
+}

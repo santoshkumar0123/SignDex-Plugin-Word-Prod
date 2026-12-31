@@ -1,0 +1,143 @@
+$border: #e5e7eb;
+$text: #374151;
+$muted: #9ca3af;
+$blue: #2563eb;
+$blue-border: #93c5fd;
+$blue-focus: #3b82f6;
+$blue-bg: #eff6ff;
+
+.root {
+  position: relative;
+  display: inline-block;
+  width: 220px;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ---------- trigger ---------- */
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 32px;
+  padding: 0 12px;
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  color: $text;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: #d1d5db;
+  }
+}
+
+.triggerOpen {
+  border-color: $blue-focus;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+// something selected: light blue border + blue text (screen 3)
+.triggerSelected {
+  border-color: $blue-border;
+  color: $blue;
+  padding-right: 40px; // room for the X button
+}
+
+.triggerText {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chevron {
+  display: flex;
+  color: $muted;
+}
+
+/* ---------- X button ---------- */
+.clear {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: $blue;
+  cursor: pointer;
+
+  &:hover {
+    background: $blue-bg;
+  }
+}
+
+/* ---------- menu ---------- */
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 1000;
+  min-width: 215px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.groupLabel {
+  padding: 8px 10px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $muted;
+}
+
+.divider {
+  height: 1px;
+  margin: 6px 4px;
+  background: #f0f1f3;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: $text;
+  cursor: pointer;
+
+  &:hover {
+    background: #f3f4f6;
+  }
+}
+
+.optionSelected {
+  background: $blue-bg;
+  color: $blue;
+}
+
+.optionIcon {
+  display: flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+}

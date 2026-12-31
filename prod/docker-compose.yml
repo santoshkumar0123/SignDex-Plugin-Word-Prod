@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  signdex-word-addin:
+    image: docker.crestsolution.com:8443/signdex/signdex-word-addin:1.0.0
+    container_name: signdex-word-addin
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      TZ: Asia/Kuala_Lumpur
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,864 @@
+/* ═══════════════════════════════════════════════════════════════ */
+/* PLACE FIELDS STEP — FULLY ISOLATED FROM RECIPIENT STYLES        */
+/* ═══════════════════════════════════════════════════════════════ */
+
+/* ─── The dedicated container for Place Fields ─── */
+/* This is the ONLY top-level wrapper used by the step.            */
+/* Word dialogs are sized in % of the window, so the container     */
+/* fills whatever width the dialog has (no fixed 1000px).          */
+
+.placeFieldsContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: 100%;              /* ← keeps it filling the parent */
+  max-height: 92vh;
+  min-height: 0;
+  overflow: hidden;
+  background: #ffffff;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #201f1e;
+  box-sizing: border-box;
+}
+
+/* ─── The 3-column layout inside the container ─── */
+
+.placeFieldsLayout {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  flex: 1;
+  min-height: 0;             /* ← keep (critical) */
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* COLUMN 1: PAGE THUMBNAILS                                        */
+/* ═══════════════════════════════════════════════════════════════ */
+
+.thumbnailsPane {
+  width: 100px;
+  flex-shrink: 0;
+  background: #faf9f8;
+  border-right: 1px solid #edebe9;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.thumbnailsHeader {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #605e5c;
+  padding: 10px 12px;
+  text-align: center;
+  border-bottom: 1px solid #edebe9;
+  flex-shrink: 0;
+}
+
+.thumbnailsList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.thumbnail,
+.thumbnailActive {
+  display: block;
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: #c8c6c4;
+  }
+}
+
+.thumbnailActive {
+  border-color: #5b5fc7;
+  background: #f5f4ff;
+}
+
+.thumbnailImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+}
+
+.thumbnailLabel {
+  font-size: 10px;
+  color: #605e5c;
+  text-align: center;
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+.thumbnailActive .thumbnailLabel {
+  color: #5b5fc7;
+  font-weight: 700;
+}
+
+.thumbnailsHint {
+  font-size: 10px;
+  color: #a19f9d;
+  text-align: center;
+  padding: 12px 8px;
+  line-height: 1.4;
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* COLUMN 2: PDF VIEWER                                             */
+/* ═══════════════════════════════════════════════════════════════ */
+
+.pdfViewerPane {
+  flex: 1 1 0;               /* ← explicit shrink basis */
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;             /* ← must be here */
+  background: #f3f2f1;
+  border-right: 1px solid #edebe9;
+  overflow: hidden;          /* ← prevents inner content from forcing growth */
+}
+
+/* Full screen: the viewer (toolbar + pages) covers the whole dialog / screen */
+.pdfViewerPaneFullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10000;
+  border-right: none;
+  background: #f3f2f1;
+}
+
+.pdfToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #edebe9;
+  flex-shrink: 0;            /* ← keep */
+  gap: 16px;
+}
+
+.pdfToolbarLeft,
+.pdfToolbarCenter,
+.pdfToolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pdfToolbarRight {
+  margin-left: auto;
+  gap: 6px;
+}
+
+.toolbarButton {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #605e5c;
+  font-size: 14px;
+  transition: background 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: #f3f2f1;
+    color: #201f1e;
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+.zoomLabel,
+.pageLabel {
+  font-size: 12px;
+  color: #201f1e;
+  font-weight: 500;
+  padding: 0 6px;
+  min-width: 44px;
+  text-align: center;
+}
+
+.pageLabel {
+  min-width: 60px;
+}
+
+/* Page number box:  ‹  [ 1 ] / 5  › */
+.pageInput {
+  width: 44px;
+  height: 28px;
+  text-align: center;
+  border: 1px solid #d2d0ce;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: inherit;
+  color: #201f1e;
+  box-sizing: border-box;
+}
+
+.pageTotal {
+  font-size: 12px;
+  color: #605e5c;
+  margin: 0 6px;
+}
+
+/* Hint shown in the toolbar while a field is armed in full screen */
+.fullscreenHint {
+  font-size: 12px;
+  color: #605e5c;
+}
+
+.pdfPageScroll {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;             /* ← critical */
+  overflow: hidden;          /* ← the inner container scrolls */
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdfPageContainer {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  padding: 8px;
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* FIELD MARKERS ON THE PDF                                         */
+/* ═══════════════════════════════════════════════════════════════ */
+
+.fieldMarker {
+  position: absolute;
+  border: 2px dotted #107c10;
+  border-radius: 0;
+  cursor: move;
+  -webkit-user-select: none;
+  user-select: none;
+  box-sizing: border-box;
+  min-width: 150px;
+  min-height: 40px;
+  pointer-events: auto;
+}
+
+.fieldMarkerTag {
+  position: absolute;
+  top: -9px;
+  left: 4px;
+  padding: 0px 5px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1.5px solid;
+  border-radius: 10px;
+  white-space: nowrap;
+  pointer-events: none;
+  line-height: 1.3;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  z-index: 2;
+}
+
+.fieldMarkerClose {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #d83b01;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #a4262c;
+  }
+
+  i {
+    font-size: 12px;
+    font-weight: 700;
+  }
+}
+
+.fieldMarkerContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  box-sizing: border-box;
+  pointer-events: none;
+  text-align: center;
+}
+
+.fieldMarkerLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: #107c10;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.2;
+}
+
+.fieldMarkerSubLabel {
+  font-size: 11px;
+  font-weight: 400;
+  color: #107c10;
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.2;
+}
+
+.fieldMarkerResize {
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+  width: 10px;
+  height: 10px;
+  background: #107c10;
+  border: 1px solid #ffffff;
+  cursor: se-resize;
+  z-index: 3;
+
+  &:hover {
+    background: #0a5c0a;
+  }
+}
+
+.fieldOverlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  pointer-events: none;
+}
+
+.fieldOverlay > * {
+  pointer-events: auto;
+}
+
+/* ═══════════════════════════════════════════════════════════════ */
+/* COLUMN 3: SIDEBAR                                                */
+/* ═══════════════════════════════════════════════════════════════ */
+
+.placeFieldsSidebar {
+  width: 320px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  overflow-x: hidden;          /* ← block horizontal scroll */
+  padding: 16px 20px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;      /* ← padding included in width */
+}
+
+.sidebarSection {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #edebe9;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.sectionHeader {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #201f1e;
+  margin-bottom: 12px;
+}
+
+.sectionSubheader {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a19f9d;
+  margin-top: 14px;
+  margin-bottom: 8px;
+
+  &:first-of-type {
+    margin-top: 0;
+  }
+}
+
+.sectionHeaderIcon {
+  margin-right: 6px;
+  font-size: 12px;
+  color: #a19f9d;
+}
+
+/* Attached document card */
+
+.attachedFile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #edebe9;
+  border-radius: 6px;
+  background: #faf9f8;
+}
+
+.attachedFileIconBox {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: #fde7e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.attachedFileIcon {
+  color: #a4262c;
+  font-size: 18px;
+}
+
+.attachedFileMeta {
+  flex: 1;
+  min-width: 0;
+}
+
+.attachedFileName {
+  font-size: 12px;
+  font-weight: 500;
+  color: #201f1e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attachedFileSize {
+  font-size: 11px;
+  color: #605e5c;
+  margin-top: 2px;
+}
+
+/* Recipient dropdown */
+
+.recipientDropdown {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid #c8c6c4;
+  border-radius: 6px;
+  background: #ffffff;
+  position: relative;
+  margin-bottom: 12px;
+
+  &:focus-within {
+    border-color: #5b5fc7;
+    box-shadow: 0 0 0 1px #5b5fc7;
+  }
+}
+
+// Recipient dropdown no longer has a wrapper border/ring — it renders
+// as a plain Fluent dropdown, matching "Attached Document" above it.
+.recipientDropdown {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.recipientDropdownOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.recipientDropdownOptionDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.recipientDropdownOptionText {
+  font-size: 14px;
+  font-weight: 500;
+  color: #201f1e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recipientDropdownCallout {
+  max-width: 320px;
+}
+
+.sectionHint {
+  font-size: 12px;
+  color: #605e5c;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+// ─── Palette container: 2-column grid so buttons align evenly ───
+.fieldPalette {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+// ─── Active palette button ───
+.fieldPaletteButton {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 10px;
+  box-sizing: border-box;
+  border: 1px solid #a7e8e0;
+  border-radius: 6px;
+  background: #f0fbf9;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  color: #107c10;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+
+  &:hover {
+    border-color: #5dd0c0;
+    background: #e0f7f3;
+  }
+}
+
+// ─── Armed (selected) palette button — "click on the PDF next" ───
+.fieldPaletteButtonArmed {
+  border-color: #0078d4 !important;
+  background-color: #eff6fc !important;
+  box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.2);
+  color: #005a9e;
+}
+
+.fieldPaletteIcon {
+  font-size: 14px;
+  color: #107c10;
+  flex-shrink: 0;
+}
+
+.fieldHint {
+  font-size: 11px;
+  color: #a19f9d;
+  margin-top: 8px;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+// ─── Disabled palette button ───
+.fieldPaletteButtonDisabled {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 10px;
+  box-sizing: border-box;
+  border: 1px solid #edebe9;
+  border-radius: 6px;
+  background: #faf9f8;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  color: #c8c6c4;
+  cursor: not-allowed;
+  font-family: inherit;
+  opacity: 0.7;
+  position: relative;
+
+  .fieldPaletteIcon {
+    color: #c8c6c4;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 9px;
+    height: 9px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='2' y='7' width='12' height='8' rx='1' fill='%23c8c6c4'/><path d='M5 7V5a3 3 0 0 1 6 0v2' stroke='%23c8c6c4' stroke-width='1.5' fill='none'/></svg>") no-repeat center;
+    background-size: contain;
+  }
+}
+
+/* Sending summary */
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 5px 0;
+  color: #605e5c;
+
+  strong {
+    color: #201f1e;
+    font-weight: 600;
+  }
+}
+
+/* Workflow timeline */
+
+.workflowTimeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.workflowItem {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.workflowRail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 16px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.workflowCircle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid #5b5fc7;
+  margin-top: 4px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.workflowLine {
+  flex: 1;
+  width: 2px;
+  background: #edebe9;
+  min-height: 24px;
+  margin: 4px 0;
+}
+
+.workflowContent {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 16px;
+  cursor: pointer;
+}
+
+.workflowName {
+  font-size: 12px;
+  font-weight: 600;
+  color: #201f1e;
+  margin-bottom: 6px;
+}
+
+.workflowIndex {
+  color: #a19f9d;
+  font-weight: 500;
+  margin-right: 2px;
+}
+
+.workflowRoleChip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 12px;
+  line-height: 1.4;
+}
+
+.workflowRoleChipSign {
+  background: #e8f4fd;
+  color: #0078d4;
+}
+
+.workflowRoleChipApprove {
+  background: #fff4e6;
+  color: #d83b01;
+}
+
+.workflowRoleChipCopy {
+  background: #f3f0fc;
+  color: #8e44ad;
+}
+
+/* Signing deadline */
+
+.deadlineHint {
+  font-size: 11px;
+  color: #605e5c;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.deadlineInput {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #edebe9;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: inherit;
+  color: #201f1e;
+  background: #ffffff;
+  margin-bottom: 8px;
+
+  &:focus {
+    outline: none;
+    border-color: #5b5fc7;
+    box-shadow: 0 0 0 1px #5b5fc7;
+  }
+}
+
+.updateDeadlineButton {
+  width: 100%;
+  padding: 8px;
+  background: #5b5fc7;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #4c50b0;
+  }
+}
+
+/* PDF placeholder (fallback) */
+
+.pdfPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  width: 100%;
+}
+
+.pdfPlaceholderIcon {
+  font-size: 36px;
+  color: #a19f9d;
+}
+
+.pdfPlaceholderText {
+  font-size: 12px;
+  font-weight: 600;
+  color: #605e5c;
+  margin-top: 8px;
+}
+
+// ─── "Receives a Copy" informational notice (replaces the field palette) ───
+.receivesCopyNotice {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #e8d8f5;
+  border-radius: 6px;
+  background: #faf5ff;
+  color: #4b2a70;
+}
+
+.receivesCopyNoticeIcon {
+  font-size: 16px;
+  color: #8764b8;         // Fluent purple
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.receivesCopyNoticeTitle {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #4b2a70;
+}
+
+.receivesCopyNoticeText {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #5b3d81;
+}
+
+/* ─── Per-page overlay ───
+   Rendered by PdfPreview as a sibling of each page canvas,
+   absolutely positioned to fill the page. */
+.pageOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: auto;
+  cursor: crosshair;
+}

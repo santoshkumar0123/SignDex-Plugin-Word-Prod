@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SignDex Add-in</title>
+    <!-- 👇 Add this style block -->
+  <style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* 👈 Kills the outer browser scrollbar */
+    background-color: #f3f2f1; /* Matches Fluent UI background */
+  }
+  #dialog-root {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    -ms-flex-direction: column;
+    flex-direction: column;
+  }
+</style>
+    <!-- 👇 ADD THIS LINE to load Fluent UI Icons -->
+  <!-- <link rel="stylesheet" href="https://static2.sharepointonline.com/files/fabric/office-ui-fabric-core/11.0.0/css/fabric.min.css" /> -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/react-toastify@9.1.3/dist/ReactToastify.min.css" />
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body style="margin:0;padding:0;">
+  <div id="dialog-root"></div>
+</body>
+</html>
+

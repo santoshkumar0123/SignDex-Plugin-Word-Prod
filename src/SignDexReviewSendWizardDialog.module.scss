@@ -1,0 +1,177 @@
+:global {
+  .ms-Dialog-main {
+    max-width: 1000px !important;
+    width: 1000px !important;
+    max-height: 92vh !important;
+  }
+
+  .ms-Dialog-content {
+    padding: 0 !important;
+    overflow: hidden !important;
+    max-height: 92vh !important;
+  }
+
+  .ms-Dialog-inner {
+    padding: 0 !important;
+    max-height: 92vh !important;
+  }
+}
+
+.sendAndReviewContainer {
+display: flex;
+  flex-direction: column;
+  width: 745px;
+  max-width: 1000px;
+  max-height: 92vh;
+  min-height: 0;             /* ← NEW */
+  overflow-y: auto;
+  background: #ffffff;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #201f1e;
+  box-sizing: border-box;
+}
+
+/* This is the white card that holds the form */
+.reviewContent {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box; /* CRITICAL: Stops padding from pushing width past 100% */
+}
+
+/* ─── Title & Subtitle ─── */
+.stepTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #201f1e;
+  margin: 0 0 8px 0;
+}
+
+.stepSubtitle {
+  font-size: 14px;
+  color: #605e5c;
+  margin: 0;
+}
+
+// ─── Section label ───
+.sectionLabel {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #201f1e;
+  margin-bottom: 8px;
+}
+
+// ─── Two-column row for Envelop Name + Expiry ───
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 5px;
+  min-width: 0;
+  align-items: end;
+}
+
+.twoCol > * {
+  min-width: 0;               /* ← add */
+}
+
+// ─── Field group (label + input) ───
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.fieldLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: #323130;
+}
+
+.textInput {
+  width: 100%;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #c8c6c4;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #201f1e;
+  background: #ffffff;
+
+  &:focus {
+    outline: none;
+    border-color: #0078d4;
+    box-shadow: 0 0 0 1px #0078d4;
+  }
+}
+
+// ─── Expiry days input with "days" suffix ───
+.daysInputWrap {
+  position: relative;
+
+  .textInput {
+    padding-right: 48px;
+  }
+}
+
+.daysSuffix {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #a19f9d;
+  pointer-events: none;
+}
+
+// ─── Message textarea ───
+.messageInput {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #c8c6c4;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #201f1e;
+  background: #ffffff;
+  resize: vertical;
+  min-height: 140px;
+
+  &:focus {
+    outline: none;
+    border-color: #0078d4;
+    box-shadow: 0 0 0 1px #0078d4;
+  }
+}
+
+.charCount {
+  align-self: flex-end;
+  font-size: 11px;
+  color: #a19f9d;
+  margin-top: 2px;
+}
+
+
+
+/* ─── Recipients dropdown row (step 3) ─── */
+.recipientsDropdownRow {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 6px;
+}
+
+/* ─── Required asterisk on mandatory labels ─── */
+.required {
+  color: #d13438;
+  margin-left: 2px;
+}
